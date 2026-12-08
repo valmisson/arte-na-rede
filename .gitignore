@@ -1,0 +1,8 @@
+node_modules
+dist/
+.DS_Store
+*.log
+
+# Documentos da faculdade (modelos, manual e relatórios)
+docs/*.docx
+docs/*.pdf

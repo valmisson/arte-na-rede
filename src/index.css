@@ -1,0 +1,87 @@
+/* Tailwind CSS: este é o único arquivo de estilo do projeto.
+   Aqui ficam só os tokens de design (cores, raios, sombras, animações)
+   e as regras de base/acessibilidade. Todo o resto está nas classes
+   utilitárias, direto nos componentes. */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-primary: #c2410c;
+  --color-primary-dark: #9a3412;
+  --color-primary-light: #ffedd5;
+  --color-accent: #5b21b6;
+  --color-accent-light: #ede9fe;
+  --color-highlight: #fcd34d;
+  --color-highlight-light: #fef3c7;
+  --color-success: #15803d;
+  --color-success-light: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-light: #fee2e2;
+  --color-background: #fffaf5;
+  --color-surface: #ffffff;
+  --color-foreground: #1c1917;
+  --color-muted: #57534e;
+  --color-border: #e7e0d8;
+  --color-whatsapp: #128c4a;
+  --color-whatsapp-dark: #0e6e3a;
+
+  --radius-base: 1rem;
+  --radius-large: 1.5rem;
+  --shadow-card: 0 1px 3px rgb(28 25 23 / 6%), 0 8px 24px rgb(28 25 23 / 7%);
+
+  --spacing-nav: 4.75rem; /* altura do menu inferior no celular */
+  --container-content: 56rem;
+  --container-wide: 70rem;
+  --breakpoint-tool: 900px;
+
+  --animate-enter: enter 0.15s ease;
+  --animate-pop: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-glow: glow 2s infinite;
+  --animate-fall: fall 1.8s ease-in forwards;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.9); }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(194 65 12 / 45%); }
+    50% { box-shadow: 0 0 0 10px rgb(194 65 12 / 0%); }
+  }
+  @keyframes fall {
+    to { transform: translateY(22rem) rotate(360deg); opacity: 0; }
+  }
+}
+
+@layer base {
+  /* 18px: letra confortável para leitura no celular */
+  html { font-size: 112.5%; }
+  /* Botão "Letra maior" do cabeçalho */
+  html.large-text { font-size: 131.25%; }
+
+  body {
+    @apply bg-background font-sans leading-relaxed text-foreground antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3 { @apply mb-[0.5em] leading-tight font-bold text-balance wrap-break-word; }
+  h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  h2 { @apply text-[1.375rem]; }
+  h3 { @apply text-lg; }
+  p:not(:last-child) { @apply mb-[1em]; }
+  a { @apply text-primary-dark underline-offset-3; }
+
+  :focus-visible { @apply rounded-md outline-3 outline-offset-3 outline-accent; }
+  [tabindex='-1']:focus { @apply outline-none; }
+  input::placeholder, textarea::placeholder { color: #8a817a; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

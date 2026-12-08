@@ -1,0 +1,11 @@
+{
+  "name": "Arte na Rede",
+  "short_name": "Arte na Rede",
+  "description": "Guia de divulgação digital para artistas, bandas e artesãos.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#c2410c",
+  "lang": "pt-BR",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
