@@ -20,7 +20,7 @@ export default function HomePage() {
   return (
     <div>
       <section className="bg-primary-light bg-[radial-gradient(circle_at_90%_10%,var(--color-highlight-light)_0,transparent_40%),radial-gradient(circle_at_0%_100%,var(--color-accent-light)_0,transparent_45%)] pt-4">
-        <div className={`${container()} py-10 [&_h1]:mt-3`}>
+        <div className={`${container()} py-10! [&_h1]:mt-3`}>
           <p className={badge}>Para quem faz música, artesanato, teatro e arte</p>
           <h1>
             Sua arte merece ser vista <span aria-hidden="true">🌟</span>
@@ -62,7 +62,7 @@ export default function HomePage() {
             <span className="mr-1 inline-grid size-8 place-items-center rounded-full bg-primary align-middle text-base text-white" aria-hidden="true">2</span> Escolha por onde começar
           </h2>
           <div className="grid gap-4 min-[600px]:grid-cols-2">
-            <Link to="/trilha" className="flex flex-col gap-1.5 p-6 rounded-large border-2 no-underline shadow-card transition-[transform,border-color] duration-150 hover:-translate-y-[3px] hover:border-primary border-primary bg-primary text-white">
+            <Link to="/trilha" className="flex flex-col gap-1.5 rounded-large border-2 border-primary bg-primary p-6 text-white no-underline shadow-card transition-[transform,border-color,background-color] duration-150 hover:-translate-y-[3px] hover:border-primary-dark hover:bg-primary-dark">
               <span className="text-[2.5rem] leading-none" aria-hidden="true">🧭</span>
               <span className="text-xl font-extrabold">Aprender passo a passo</span>
               <span className="flex-1 opacity-90">

@@ -2,6 +2,7 @@ import { ods } from '../data/ods'
 import { clearSavedData } from '../hooks/useLocalStorage'
 import PageHeader from '../components/ui/PageHeader'
 import HighlightBox from '../components/ui/HighlightBox'
+import { cx } from '../utils/text'
 import { button, card, container, stack } from '../utils/styles'
 
 const principles = [
@@ -47,7 +48,16 @@ export default function AboutPage() {
           {ods.map((o) => (
             <li key={o.number} className="flex flex-wrap gap-4 rounded-large border border-l-8 border-border bg-white p-5 shadow-card"
               style={{ borderLeftColor: o.color }}>
-              <div className="grid size-14 flex-none place-items-center rounded-base text-2xl font-extrabold text-white" style={{ background: o.color }} aria-hidden="true">{o.number}</div>
+              <div
+                className={cx(
+                  'grid size-14 flex-none place-items-center rounded-base text-2xl font-extrabold',
+                  o.darkText ? 'text-foreground' : 'text-white',
+                )}
+                style={{ background: o.color }}
+                aria-hidden="true"
+              >
+                {o.number}
+              </div>
               <div className="min-w-0 flex-[1_1_12rem]">
                 <h3>
                   ODS {o.number} — {o.name}

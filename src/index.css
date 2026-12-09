@@ -12,7 +12,6 @@
   --color-primary-light: #ffedd5;
   --color-accent: #5b21b6;
   --color-accent-light: #ede9fe;
-  --color-highlight: #fcd34d;
   --color-highlight-light: #fef3c7;
   --color-success: #15803d;
   --color-success-light: #dcfce7;
@@ -75,7 +74,7 @@
 
   :focus-visible { @apply rounded-md outline-3 outline-offset-3 outline-accent; }
   [tabindex='-1']:focus { @apply outline-none; }
-  input::placeholder, textarea::placeholder { color: #8a817a; }
+  input::placeholder, textarea::placeholder { color: #706862; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

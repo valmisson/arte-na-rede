@@ -55,26 +55,28 @@ export default function PlanPage() {
           )}
         </FormField>
 
-        <fieldset className="m-0 grid grid-cols-3 gap-2 border-0 p-0">
-          <legend className="col-span-full mb-1.5 p-0 font-bold">Quantas vezes por semana você consegue postar?</legend>
-          {FREQUENCIES.map((f) => (
-            <label key={f.timesPerWeek} className={cx(
-                'flex cursor-pointer flex-col items-center rounded-base border-2 px-2 py-3 text-center [&_span]:text-[0.8125rem] [&_span]:text-muted [&_strong]:text-2xl [&_strong]:leading-tight',
-                optionFocus,
-                config.timesPerWeek === f.timesPerWeek ? 'border-primary bg-primary-light' : 'border-border bg-white',
-              )}>
-              <input
-                type="radio"
-                name="frequencia"
-                value={f.timesPerWeek}
-                checked={config.timesPerWeek === f.timesPerWeek}
-                onChange={() => chooseFrequency(f.timesPerWeek)}
-                className="sr-only"
-              />
-              <strong>{f.label}</strong>
-              <span>{f.text}</span>
-            </label>
-          ))}
+        <fieldset className="m-0 border-0 p-0">
+          <legend className="mb-2 p-0 font-bold">Quantas vezes por semana você consegue postar?</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {FREQUENCIES.map((f) => (
+              <label key={f.timesPerWeek} className={cx(
+                  'flex cursor-pointer flex-col items-center rounded-base border-2 px-2 py-3 text-center [&_span]:text-[0.8125rem] [&_span]:leading-tight [&_span]:text-muted [&_strong]:text-2xl [&_strong]:leading-tight',
+                  optionFocus,
+                  config.timesPerWeek === f.timesPerWeek ? 'border-primary bg-primary-light' : 'border-border bg-white',
+                )}>
+                <input
+                  type="radio"
+                  name="frequencia"
+                  value={f.timesPerWeek}
+                  checked={config.timesPerWeek === f.timesPerWeek}
+                  onChange={() => chooseFrequency(f.timesPerWeek)}
+                  className="sr-only"
+                />
+                <strong>{f.label}</strong>
+                <span>{f.text}</span>
+              </label>
+            ))}
+          </div>
         </fieldset>
       </div>
 
@@ -95,7 +97,7 @@ export default function PlanPage() {
             </p>
             <div className="rounded-base border border-dashed border-border bg-background px-4 py-3.5">
               <p className="text-[0.8125rem] font-bold text-muted uppercase">Sugestão de legenda</p>
-              <p>{item.caption}</p>
+              <p className="break-words">{item.caption}</p>
             </div>
             <CopyButton text={item.caption} label="Copiar legenda" />
           </li>

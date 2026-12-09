@@ -6,7 +6,7 @@ import FormField from '../../components/ui/FormField'
 import CopyButton from '../../components/ui/CopyButton'
 import WhatsAppPreview from '../../components/tools/WhatsAppPreview'
 import type { EventData } from '../../types'
-import { button, card, container, input, toolLayout, stack, toolPreview } from '../../utils/styles'
+import { button, card, container, input, toolLayout, stack } from '../../utils/styles'
 
 type InviteForm = EventData & { date: string; time: string; free: boolean }
 
@@ -91,7 +91,7 @@ export default function InvitePage() {
             )}
           </FormField>
 
-          <div className="grid grid-cols-2 gap-3 *:min-w-0">
+          <div className="grid grid-cols-1 gap-3 *:min-w-0 min-[460px]:grid-cols-2">
             <FormField id="ev-data" label="Dia">
               {(helpId) => <input id="ev-data" {...field('date')} type="date" className={input} aria-describedby={helpId} />}
             </FormField>
@@ -136,7 +136,7 @@ export default function InvitePage() {
           </button>
         </form>
 
-        <div className={`${toolPreview} ${stack}`}>
+        <div className={stack}>
           <section className="flex flex-col gap-4 *:min-w-0 [&_h2]:m-0" aria-labelledby="titulo-whats">
             <h2 id="titulo-whats">💬 Mensagem para o WhatsApp</h2>
             <WhatsAppPreview text={whatsAppMessage} />

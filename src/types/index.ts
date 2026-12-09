@@ -89,6 +89,7 @@ export type Frequency = 2 | 3 | 4
 export interface Ods {
   number: number
   color: string
+  darkText?: boolean
   name: string
   target: string
   targetText: string

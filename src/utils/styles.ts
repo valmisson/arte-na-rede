@@ -9,11 +9,11 @@ import { cx } from './text'
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'whatsapp' | 'subtle'
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white hover:bg-primary-dark',
+  primary: 'border-transparent bg-primary text-white hover:bg-primary-dark',
   secondary: 'border-primary bg-surface text-primary-dark hover:bg-primary-light',
-  success: 'bg-success text-white',
-  whatsapp: 'bg-whatsapp text-white hover:bg-whatsapp-dark',
-  subtle: 'border-border bg-transparent text-muted',
+  success: 'border-transparent bg-success text-white hover:bg-green-800',
+  whatsapp: 'border-transparent bg-whatsapp text-white hover:bg-whatsapp-dark',
+  subtle: 'border-border bg-transparent text-muted hover:bg-border/40 hover:text-foreground',
 }
 
 interface ButtonOptions {
@@ -26,7 +26,7 @@ interface ButtonOptions {
 /** Botão arredondado com área de toque grande (mínimo 44px). */
 export const button = ({ variant = 'primary', wide, large, className }: ButtonOptions = {}) =>
   cx(
-    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-transparent',
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2',
     'min-h-13 px-5 py-3 text-center leading-snug font-bold no-underline',
     'transition-[transform,background-color,box-shadow] duration-150 active:scale-97',
     'disabled:cursor-not-allowed disabled:opacity-50',

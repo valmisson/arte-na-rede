@@ -15,6 +15,7 @@ export const ods: Ods[] = [
   {
     number: 9,
     color: '#fd6925',
+    darkText: true,
     name: 'Indústria, inovação e infraestrutura',
     target: 'Meta 9.c',
     targetText: 'Aumentar significativamente o acesso às tecnologias de informação e comunicação.',
@@ -24,6 +25,7 @@ export const ods: Ods[] = [
   {
     number: 11,
     color: '#f99d26',
+    darkText: true,
     name: 'Cidades e comunidades sustentáveis',
     target: 'Meta 11.4',
     targetText: 'Fortalecer esforços para proteger e salvaguardar o patrimônio cultural e natural do mundo.',

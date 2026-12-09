@@ -12,19 +12,19 @@ interface Props {
 
 const styles: Record<StopStatus, { line: string; marker: string; card: string; badge: string }> = {
   done: {
-    line: 'before:border-solid before:border-success',
+    line: 'not-last:before:border-solid not-last:before:border-success',
     marker: 'border-success bg-success text-white',
     card: 'border-border bg-[#f6fdf8]',
     badge: 'bg-success-light text-success',
   },
   next: {
-    line: 'before:border-dashed before:border-border',
+    line: 'not-last:before:border-dashed not-last:before:border-border',
     marker: 'animate-glow border-primary bg-primary text-white',
     card: 'border-primary bg-white',
     badge: 'bg-primary text-white',
   },
   pending: {
-    line: 'before:border-dashed before:border-border',
+    line: 'not-last:before:border-dashed not-last:before:border-border',
     marker: 'border-border bg-white text-muted',
     card: 'border-border bg-white',
     badge: 'bg-border',
@@ -38,7 +38,7 @@ export default function TrailStop({ step, number, status }: Props) {
     <li
       className={cx(
         'relative grid grid-cols-[3rem_1fr] gap-3',
-        'not-last:before:absolute not-last:before:top-12 not-last:before:-bottom-5 not-last:before:left-[1.4rem] not-last:before:border-l-4',
+        'not-last:before:absolute not-last:before:top-12 not-last:before:-bottom-5 not-last:before:left-[calc(1.5rem-2px)] not-last:before:border-l-4',
         e.line,
       )}
     >

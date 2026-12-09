@@ -28,12 +28,16 @@ export default function Layout() {
   }, [pathname])
 
   return (
-    <>
-      <button type="button" className="absolute -top-16 left-4 z-100 cursor-pointer rounded-base bg-accent px-4 py-3 font-bold text-white focus:top-4" onClick={focusContent}>
+    <div className="flex min-h-dvh flex-col">
+      <button
+        type="button"
+        className="sr-only z-100 cursor-pointer rounded-base bg-accent px-4 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        onClick={focusContent}
+      >
         Pular para o conteúdo
       </button>
       <AppHeader />
-      <main id="content" ref={content} tabIndex={-1} className="min-h-[70vh]">
+      <main id="content" ref={content} tabIndex={-1} className="flex-1">
         {/* key: cada página "entra" com animação e começa com estado limpo */}
         <div key={pathname} className="animate-enter">
           <Outlet />
@@ -42,6 +46,6 @@ export default function Layout() {
       <AppFooter />
       <AppBottomNav />
       <ScrollRestoration />
-    </>
+    </div>
   )
 }

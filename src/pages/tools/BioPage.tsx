@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useProfile } from '../../hooks/useProfile'
 import { useSavedForm } from '../../hooks/useSavedForm'
 import { countCharacters, cx } from '../../utils/text'
@@ -23,6 +23,12 @@ export default function BioPage() {
   const { profile } = useProfile()
   const { form, field, reset } = useSavedForm('bioForm', EMPTY)
   const [chosen, setChosen] = useState(0)
+  const previewRef = useRef<HTMLDivElement>(null)
+
+  function previewVersion(index: number) {
+    setChosen(index)
+    previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
 
   // Campo vazio? Usa o exemplo do perfil — assim a prévia nunca fica em branco.
   const example = profile.bioExample
@@ -89,7 +95,20 @@ export default function BioPage() {
           </button>
         </form>
 
-        <div className={`${toolPreview} ${stack}`}>
+        <div ref={previewRef} className={`${toolPreview} flex flex-col gap-4`}>
+          <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Escolher versão da bio na prévia">
+            {versions.map((v, i) => (
+              <button
+                key={v.title}
+                type="button"
+                className="min-h-11 cursor-pointer rounded-full border-2 border-border bg-white px-3.5 py-1.5 text-sm font-semibold text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
+                aria-pressed={chosen === i}
+                onClick={() => setChosen(i)}
+              >
+                {v.title}
+              </button>
+            ))}
+          </div>
           <ProfilePreview name={value('name')} category={profile.category} bio={versions[chosen].text} emoji={profile.emoji} />
         </div>
       </div>
@@ -104,12 +123,12 @@ export default function BioPage() {
                 chosen === i ? 'border-2 border-primary' : 'border border-border',
               )}>
               <h3>{v.title}</h3>
-              <p className="m-0 flex-1 rounded-base bg-background p-3 whitespace-pre-line">{v.text}</p>
+              <p className="m-0 flex-1 rounded-base bg-background p-3 break-words whitespace-pre-line">{v.text}</p>
               <p className={cx('m-0 text-sm', v.length > INSTAGRAM_LIMIT ? 'font-bold text-danger' : 'text-muted')}>
                 {v.length} de {INSTAGRAM_LIMIT} letras
                 {v.length > INSTAGRAM_LIMIT && ' — ficou grande, tente encurtar um campo'}
               </p>
-              <button type="button" className={button({ variant: 'secondary', wide: true })} aria-pressed={chosen === i} onClick={() => setChosen(i)}>
+              <button type="button" className={button({ variant: 'secondary', wide: true })} aria-pressed={chosen === i} onClick={() => previewVersion(i)}>
                 📱 {chosen === i ? 'Aparecendo no celular' : 'Ver no celular'}
               </button>
               <CopyButton text={v.text} label="Copiar esta bio" />
